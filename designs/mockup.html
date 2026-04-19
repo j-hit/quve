@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quve - Mockup</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        padding: 40px 20px;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 40px;
+      }
+
+      .screen {
+        background: #ffffff;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        transition: transform 0.3s ease;
+      }
+
+      .screen:hover {
+        transform: translateY(-8px);
+      }
+
+      .status-bar {
+        background: #f8f8f8;
+        padding: 8px 20px;
+        font-size: 12px;
+        display: flex;
+        justify-content: space-between;
+        color: #333;
+        font-weight: 500;
+      }
+
+      .nav-bar {
+        background: linear-gradient(180deg, #ffffff 0%, #f9f9f9 100%);
+        padding: 12px 20px;
+        border-bottom: 1px solid #e0e0e0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .nav-title {
+        font-size: 17px;
+        font-weight: 600;
+        color: #000;
+        flex: 1;
+        text-align: center;
+      }
+
+      .nav-btn {
+        color: #75a8ba;
+        font-size: 15px;
+        cursor: pointer;
+        padding: 4px 8px;
+      }
+
+      .track-cell {
+        padding: 12px 16px;
+        border-bottom: 0.5px solid #e8e8e8;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .track-cell:hover {
+        background: #f9f9f9;
+      }
+
+      .artwork {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, #d74254 0%, #735466 100%);
+        border-radius: 8px;
+        flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .artwork.small {
+        width: 50px;
+        height: 50px;
+        border-radius: 6px;
+      }
+
+      .track-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .track-title {
+        font-size: 17px;
+        font-weight: 600;
+        color: #000;
+        margin-bottom: 3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .track-artist {
+        font-size: 15px;
+        color: #666;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .cue-count {
+        font-size: 13px;
+        color: #999;
+        font-weight: 500;
+      }
+
+      .cue-cell {
+        padding: 12px 16px;
+        border-bottom: 0.5px solid #e8e8e8;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .cue-cell:hover {
+        background: #f9f9f9;
+      }
+
+      .cue-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 6px;
+        flex-shrink: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .cue-desc {
+        font-size: 16px;
+        font-weight: 500;
+        color: #000;
+        margin-bottom: 3px;
+      }
+
+      .cue-time {
+        font-size: 15px;
+        color: #666;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .add-cue-screen {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 60px 40px;
+        background: linear-gradient(180deg, #ffffff 0%, #f5f5f5 100%);
+      }
+
+      .add-button {
+        width: 280px;
+        height: 280px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #d74254 0%, #735466 100%);
+        box-shadow: 0 20px 40px rgba(215, 66, 84, 0.3);
+        margin-bottom: 24px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+      }
+
+      .add-button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 24px 48px rgba(215, 66, 84, 0.4);
+      }
+
+      .now-playing-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #000;
+        margin-bottom: 6px;
+        text-align: center;
+      }
+
+      .now-playing-artist {
+        font-size: 17px;
+        color: #666;
+        text-align: center;
+      }
+
+      .screen-label {
+        background: #1a1a1a;
+        color: white;
+        padding: 12px 20px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Screen 1: Track List -->
+      <div class="screen">
+        <div class="screen-label">Track List View</div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <span>📶 🔋</span>
+        </div>
+        <div class="nav-bar">
+          <div class="nav-btn">Sort</div>
+          <div class="nav-title">Cuepoints</div>
+          <div class="nav-btn">Edit</div>
+        </div>
+
+        <div class="track-cell">
+          <div
+            class="artwork"
+            style="
+              background: linear-gradient(135deg, #d74254 0%, #f5cc05 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="track-title">Good Kid, M.A.A.D City</div>
+            <div class="track-artist">Kendrick Lamar</div>
+          </div>
+          <div class="cue-count">5 cues</div>
+        </div>
+
+        <div class="track-cell">
+          <div
+            class="artwork"
+            style="
+              background: linear-gradient(135deg, #75a8ba 0%, #735466 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="track-title">Blonde</div>
+            <div class="track-artist">Frank Ocean</div>
+          </div>
+          <div class="cue-count">3 cues</div>
+        </div>
+
+        <div class="track-cell">
+          <div
+            class="artwork"
+            style="
+              background: linear-gradient(135deg, #f5cc05 0%, #75a8ba 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="track-title">Channel Orange</div>
+            <div class="track-artist">Frank Ocean</div>
+          </div>
+          <div class="cue-count">7 cues</div>
+        </div>
+
+        <div class="track-cell">
+          <div
+            class="artwork"
+            style="
+              background: linear-gradient(135deg, #735466 0%, #d74254 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="track-title">To Pimp a Butterfly</div>
+            <div class="track-artist">Kendrick Lamar</div>
+          </div>
+          <div class="cue-count">8 cues</div>
+        </div>
+
+        <div class="track-cell">
+          <div
+            class="artwork"
+            style="
+              background: linear-gradient(135deg, #d74254 0%, #735466 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="track-title">DAMN.</div>
+            <div class="track-artist">Kendrick Lamar</div>
+          </div>
+          <div class="cue-count">12 cues</div>
+        </div>
+      </div>
+
+      <!-- Screen 2: Cue Points Detail -->
+      <div class="screen">
+        <div class="screen-label">Cue Points Detail</div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <span>📶 🔋</span>
+        </div>
+        <div class="nav-bar">
+          <div class="nav-btn">← Back</div>
+          <div class="nav-title" style="font-size: 14px">
+            Good Kid, M.A.A.D City
+          </div>
+          <div class="nav-btn">+</div>
+        </div>
+
+        <div class="cue-cell">
+          <div class="cue-icon" style="background: #75a8ba"></div>
+          <div class="track-info">
+            <div class="cue-desc">Intro - City Ambience</div>
+            <div class="cue-time">00:00 - 00:24</div>
+          </div>
+        </div>
+
+        <div class="cue-cell">
+          <div class="cue-icon" style="background: #d74254"></div>
+          <div class="track-info">
+            <div class="cue-desc">First Verse</div>
+            <div class="cue-time">00:24 - 01:18</div>
+          </div>
+        </div>
+
+        <div class="cue-cell">
+          <div class="cue-icon" style="background: #f5cc05"></div>
+          <div class="track-info">
+            <div class="cue-desc">Hook / Chorus</div>
+            <div class="cue-time">01:18 - 01:45</div>
+          </div>
+        </div>
+
+        <div class="cue-cell">
+          <div class="cue-icon" style="background: #735466"></div>
+          <div class="track-info">
+            <div class="cue-desc">Second Verse</div>
+            <div class="cue-time">01:45 - 02:30</div>
+          </div>
+        </div>
+
+        <div class="cue-cell">
+          <div class="cue-icon" style="background: #f5f7d9"></div>
+          <div class="track-info">
+            <div class="cue-desc">Bridge - Beat Switch</div>
+            <div class="cue-time">02:30 - 03:15</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 3: Add Cue -->
+      <div class="screen">
+        <div class="screen-label">Add Cue Point</div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <span>📶 🔋</span>
+        </div>
+        <div class="nav-bar">
+          <div class="nav-btn">← Back</div>
+          <div class="nav-title">Add Cue</div>
+          <div class="nav-btn"></div>
+        </div>
+
+        <div class="add-cue-screen">
+          <button class="add-button"></button>
+          <div class="now-playing-title">Good Kid, M.A.A.D City</div>
+          <div class="now-playing-artist">Kendrick Lamar</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

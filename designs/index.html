@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quve Design System - Overview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "DM Sans",
+          -apple-system,
+          sans-serif;
+        background: linear-gradient(135deg, #1a1625 0%, #2d1b3d 100%);
+        color: white;
+        padding: 60px 40px;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      h1 {
+        font-family: "Syne", sans-serif;
+        font-size: 72px;
+        font-weight: 800;
+        background: linear-gradient(
+          135deg,
+          #d74254 0%,
+          #f5cc05 50%,
+          #75a8ba 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 16px;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        font-size: 20px;
+        color: rgba(255, 255, 255, 0.7);
+        font-weight: 600;
+      }
+
+      .designs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 40px;
+        margin-bottom: 60px;
+      }
+
+      .design-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border-radius: 24px;
+        padding: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .design-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      .design-card h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .design-card p {
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 24px;
+        line-height: 1.6;
+      }
+
+      .design-card a {
+        display: inline-block;
+        background: linear-gradient(135deg, #d74254 0%, #735466 100%);
+        color: white;
+        padding: 14px 32px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 24px rgba(215, 66, 84, 0.3);
+      }
+
+      .design-card a:hover {
+        transform: scale(1.05);
+        box-shadow: 0 12px 32px rgba(215, 66, 84, 0.4);
+      }
+
+      .features {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border-radius: 24px;
+        padding: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        margin-bottom: 60px;
+      }
+
+      .features h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 36px;
+        margin-bottom: 24px;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+      }
+
+      .feature {
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .feature h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+        color: #f5cc05;
+      }
+
+      .feature p {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .colors {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+      }
+
+      .color-swatch {
+        width: 80px;
+        height: 80px;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        color: white;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      }
+
+      footer {
+        text-align: center;
+        padding: 40px 0;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Quve</h1>
+        <p class="subtitle">Music Cue Point Manager - Design System</p>
+      </header>
+
+      <div class="designs">
+        <div class="design-card">
+          <h2>🎨 Wireframe</h2>
+          <p>
+            Low-fidelity structural layout showing core information
+            architecture, navigation patterns, and content hierarchy.
+          </p>
+          <a href="wireframe.html">View Wireframe →</a>
+        </div>
+
+        <div class="design-card">
+          <h2>🎯 Mockup</h2>
+          <p>
+            Medium-fidelity design with refined visual hierarchy, color
+            application, and interactive states.
+          </p>
+          <a href="mockup.html">View Mockup →</a>
+        </div>
+
+        <div class="design-card">
+          <h2>✨ High Fidelity</h2>
+          <p>
+            Production-ready design with animations, micro-interactions, rich
+            visual details, and atmospheric effects.
+          </p>
+          <a href="high-fidelity.html">View High Fidelity →</a>
+        </div>
+      </div>
+
+      <div class="features">
+        <h2>Design System Features</h2>
+
+        <div class="feature-grid">
+          <div class="feature">
+            <h3>Typography</h3>
+            <p>
+              <strong>Display:</strong> Syne (Bold, distinctive headers)<br />
+              <strong>Body:</strong> DM Sans (Clean, readable content)
+            </p>
+          </div>
+
+          <div class="feature">
+            <h3>Animations</h3>
+            <p>
+              Smooth cubic-bezier transitions, staggered screen reveals, hover
+              micro-interactions, and pulse effects.
+            </p>
+          </div>
+
+          <div class="feature">
+            <h3>Layout</h3>
+            <p>
+              Responsive grid system, adaptive spacing, glassmorphism effects,
+              and depth through layering.
+            </p>
+          </div>
+
+          <div class="feature">
+            <h3>Interactions</h3>
+            <p>
+              Hover states with scale transforms, color transitions, shadow
+              depth changes, and smooth animations.
+            </p>
+          </div>
+        </div>
+
+        <div class="colors">
+          <div class="color-swatch" style="background: #d74254">
+            <span>Red</span>
+            <span>#D74254</span>
+          </div>
+          <div class="color-swatch" style="background: #735466">
+            <span>Violet</span>
+            <span>#735466</span>
+          </div>
+          <div class="color-swatch" style="background: #75a8ba">
+            <span>Blue</span>
+            <span>#75A8BA</span>
+          </div>
+          <div class="color-swatch" style="background: #f5cc05; color: #333">
+            <span>Yellow</span>
+            <span>#F5CC05</span>
+          </div>
+          <div class="color-swatch" style="background: #f5f7d9; color: #333">
+            <span>Creme</span>
+            <span>#F5F7D9</span>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          Quve Design System © 2026 • Created for iOS Music Cue Point Management
+        </p>
+        <p style="margin-top: 8px">Built with Swift, UIKit, and CoreData</p>
+      </footer>
+    </div>
+  </body>
+</html>

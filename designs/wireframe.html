@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quve - Wireframe</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #f5f5f5;
+        padding: 20px;
+      }
+
+      .screen {
+        max-width: 414px;
+        margin: 0 auto 40px;
+        background: white;
+        border: 2px solid #333;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .header {
+        background: white;
+        padding: 20px;
+        border-bottom: 2px solid #333;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+        padding: 20px;
+        background: #f9f9f9;
+        border-bottom: 2px solid #ddd;
+      }
+
+      .cell {
+        padding: 15px;
+        border-bottom: 1px solid #ddd;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .cell:hover {
+        background: #fafafa;
+      }
+
+      .artwork {
+        width: 70px;
+        height: 70px;
+        background: #ddd;
+        border: 1px solid #999;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        color: #666;
+      }
+
+      .artwork.small {
+        width: 50px;
+        height: 50px;
+      }
+
+      .content {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .subtitle {
+        font-size: 14px;
+        color: #666;
+      }
+
+      .meta {
+        font-size: 12px;
+        color: #999;
+        margin-left: auto;
+      }
+
+      .label {
+        background: #f0f0f0;
+        padding: 8px;
+        margin: 10px 20px;
+        border: 1px dashed #999;
+        font-size: 14px;
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>WIREFRAME - Screen Flow</h2>
+
+    <!-- Screen 1: Track List -->
+    <div class="screen">
+      <div class="header">
+        <h1>← CUEPOINTS →</h1>
+      </div>
+      <div class="label">Navigation: Sort | Title | Edit</div>
+
+      <div class="cell">
+        <div class="artwork">70×70<br />IMAGE</div>
+        <div class="content">
+          <div class="title">Good Kid, M.A.A.D City</div>
+          <div class="subtitle">Kendrick Lamar</div>
+        </div>
+        <div class="meta">5 cues</div>
+      </div>
+
+      <div class="cell">
+        <div class="artwork">70×70<br />IMAGE</div>
+        <div class="content">
+          <div class="title">Blonde</div>
+          <div class="subtitle">Frank Ocean</div>
+        </div>
+        <div class="meta">3 cues</div>
+      </div>
+
+      <div class="cell">
+        <div class="artwork">70×70<br />IMAGE</div>
+        <div class="content">
+          <div class="title">Channel Orange</div>
+          <div class="subtitle">Frank Ocean</div>
+        </div>
+        <div class="meta">7 cues</div>
+      </div>
+
+      <div class="cell">
+        <div class="artwork">70×70<br />IMAGE</div>
+        <div class="content">
+          <div class="title">To Pimp a Butterfly</div>
+          <div class="subtitle">Kendrick Lamar</div>
+        </div>
+        <div class="meta">8 cues</div>
+      </div>
+
+      <div class="label">Tap cell → Detail View</div>
+    </div>
+
+    <!-- Screen 2: Cue Points Detail -->
+    <div class="screen">
+      <div class="header">
+        <h1>← GOOD KIDS, M.A.A.D CITY</h1>
+      </div>
+      <div class="label">Navigation: Back | Track Title</div>
+
+      <div class="cell">
+        <div class="artwork small">50×50<br />ICON</div>
+        <div class="content">
+          <div class="title">Intro - City Ambience</div>
+          <div class="subtitle">00:00 - 00:24</div>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="artwork small">50×50<br />ICON</div>
+        <div class="content">
+          <div class="title">First Verse</div>
+          <div class="subtitle">00:24 - 01:18</div>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="artwork small">50×50<br />ICON</div>
+        <div class="content">
+          <div class="title">Hook / Chorus</div>
+          <div class="subtitle">01:18 - 01:45</div>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="artwork small">50×50<br />ICON</div>
+        <div class="content">
+          <div class="title">Second Verse</div>
+          <div class="subtitle">01:45 - 02:30</div>
+        </div>
+      </div>
+
+      <div class="cell">
+        <div class="artwork small">50×50<br />ICON</div>
+        <div class="content">
+          <div class="title">Bridge - Beat Switch</div>
+          <div class="subtitle">02:30 - 03:15</div>
+        </div>
+      </div>
+
+      <div class="label">Cue point cells with time ranges</div>
+    </div>
+
+    <!-- Screen 3: Add Cue -->
+    <div class="screen">
+      <div class="header">
+        <h1>ADD CUE POINT</h1>
+      </div>
+
+      <div style="padding: 40px; text-align: center">
+        <div
+          style="
+            width: 280px;
+            height: 280px;
+            background: #ddd;
+            border: 2px solid #999;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #666;
+          "
+        >
+          280×280<br />ALBUM ARTWORK<br />BUTTON
+        </div>
+        <div class="title" style="margin-bottom: 8px">
+          Good Kid, M.A.A.D City
+        </div>
+        <div class="subtitle">Kendrick Lamar</div>
+      </div>
+
+      <div class="label">Tap artwork → Create new cue point</div>
+    </div>
+  </body>
+</html>

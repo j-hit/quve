@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quve - High Fidelity Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --red: #d74254;
+        --violet: #735466;
+        --blue: #75a8ba;
+        --yellow: #f5cc05;
+        --creme: #f5f7d9;
+        --dark: #1a1625;
+        --light: #fafafa;
+      }
+
+      body {
+        font-family:
+          "DM Sans",
+          -apple-system,
+          sans-serif;
+        background: linear-gradient(
+          135deg,
+          #1a1625 0%,
+          #2d1b3d 50%,
+          #1a1625 100%
+        );
+        background-attachment: fixed;
+        padding: 60px 20px;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(215, 66, 84, 0.15) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(117, 168, 186, 0.15) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 50% 50%,
+            rgba(245, 204, 5, 0.1) 0%,
+            transparent 50%
+          );
+        pointer-events: none;
+        animation: gradientShift 20s ease infinite;
+      }
+
+      @keyframes gradientShift {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.7;
+        }
+      }
+
+      .page-title {
+        font-family: "Syne", sans-serif;
+        font-size: 48px;
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 48px;
+        background: linear-gradient(
+          135deg,
+          var(--red) 0%,
+          var(--yellow) 50%,
+          var(--blue) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -0.02em;
+        animation: titleFade 1s ease-out;
+      }
+
+      @keyframes titleFade {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .container {
+        max-width: 1600px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+        gap: 48px;
+      }
+
+      .screen {
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.5),
+          0 0 0 1px rgba(255, 255, 255, 0.1);
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: screenSlideIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+        position: relative;
+      }
+
+      .screen:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .screen:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .screen:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      @keyframes screenSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(40px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .screen:hover {
+        transform: translateY(-12px) scale(1.01);
+        box-shadow:
+          0 40px 100px rgba(0, 0, 0, 0.6),
+          0 0 0 1px rgba(255, 255, 255, 0.2);
+      }
+
+      .screen::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--red),
+          var(--yellow),
+          var(--blue),
+          var(--violet)
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .screen:hover::before {
+        opacity: 1;
+      }
+
+      .status-bar {
+        background: linear-gradient(
+          180deg,
+          rgba(250, 250, 250, 1) 0%,
+          rgba(245, 245, 245, 0.9) 100%
+        );
+        backdrop-filter: blur(20px);
+        padding: 10px 24px;
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        color: #1a1a1a;
+        font-weight: 600;
+        border-bottom: 0.5px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .nav-bar {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(30px);
+        padding: 16px 24px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .nav-title {
+        font-family: "Syne", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #000;
+        flex: 1;
+        text-align: center;
+        letter-spacing: -0.01em;
+      }
+
+      .nav-btn {
+        color: var(--blue);
+        font-size: 16px;
+        cursor: pointer;
+        padding: 6px 12px;
+        font-weight: 600;
+        transition: all 0.2s;
+        border-radius: 8px;
+      }
+
+      .nav-btn:hover {
+        background: rgba(117, 168, 186, 0.1);
+        transform: scale(1.05);
+      }
+
+      .track-cell {
+        padding: 16px 20px;
+        border-bottom: 0.5px solid rgba(0, 0, 0, 0.05);
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .track-cell::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: linear-gradient(180deg, var(--red), var(--violet));
+        transform: scaleY(0);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .track-cell:hover::before {
+        transform: scaleY(1);
+      }
+
+      .track-cell:hover {
+        background: linear-gradient(
+          90deg,
+          rgba(117, 168, 186, 0.03) 0%,
+          transparent 100%
+        );
+        padding-left: 28px;
+      }
+
+      .artwork {
+        width: 78px;
+        height: 78px;
+        border-radius: 12px;
+        flex-shrink: 0;
+        box-shadow:
+          0 8px 24px rgba(0, 0, 0, 0.2),
+          0 0 0 1px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .artwork::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          transparent 0%,
+          rgba(0, 0, 0, 0.1) 100%
+        );
+      }
+
+      .track-cell:hover .artwork {
+        transform: scale(1.08) rotate(-2deg);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      }
+
+      .artwork.small {
+        width: 56px;
+        height: 56px;
+        border-radius: 10px;
+      }
+
+      .track-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .track-title {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: #000;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        letter-spacing: -0.01em;
+        transition: color 0.2s;
+      }
+
+      .track-cell:hover .track-title {
+        color: var(--red);
+      }
+
+      .track-artist {
+        font-size: 15px;
+        color: #666;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: 500;
+      }
+
+      .cue-count {
+        font-size: 14px;
+        color: var(--violet);
+        font-weight: 700;
+        background: rgba(115, 84, 102, 0.08);
+        padding: 6px 12px;
+        border-radius: 20px;
+        transition: all 0.2s;
+      }
+
+      .track-cell:hover .cue-count {
+        background: rgba(115, 84, 102, 0.15);
+        transform: scale(1.05);
+      }
+
+      .cue-cell {
+        padding: 16px 20px;
+        border-bottom: 0.5px solid rgba(0, 0, 0, 0.05);
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+      }
+
+      .cue-cell:hover {
+        background: linear-gradient(
+          90deg,
+          rgba(117, 168, 186, 0.04) 0%,
+          transparent 100%
+        );
+        padding-left: 28px;
+      }
+
+      .cue-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        flex-shrink: 0;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cue-icon::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 20px;
+        height: 20px;
+        border: 2px solid rgba(255, 255, 255, 0.8);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .cue-icon::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 8px;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .cue-cell:hover .cue-icon {
+        transform: scale(1.1) rotate(5deg);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+
+      .cue-desc {
+        font-family: "Syne", sans-serif;
+        font-size: 17px;
+        font-weight: 600;
+        color: #000;
+        margin-bottom: 4px;
+        letter-spacing: -0.01em;
+      }
+
+      .cue-time {
+        font-size: 15px;
+        color: #666;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+
+      .add-cue-screen {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 80px 40px;
+        background:
+          radial-gradient(
+            circle at 30% 40%,
+            rgba(215, 66, 84, 0.05) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 70% 60%,
+            rgba(117, 168, 186, 0.05) 0%,
+            transparent 50%
+          ),
+          linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+        min-height: 600px;
+        justify-content: center;
+      }
+
+      .add-button {
+        width: 300px;
+        height: 300px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, #d74254 0%, #735466 100%);
+        box-shadow:
+          0 30px 60px rgba(215, 66, 84, 0.4),
+          0 0 0 1px rgba(0, 0, 0, 0.05);
+        margin-bottom: 32px;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border: none;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .add-button::before {
+        content: "+";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 80px;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 300;
+        transition: all 0.3s;
+      }
+
+      .add-button::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.2) 100%
+        );
+      }
+
+      .add-button:hover {
+        transform: scale(1.08) rotate(-3deg);
+        box-shadow:
+          0 40px 80px rgba(215, 66, 84, 0.5),
+          0 0 0 1px rgba(0, 0, 0, 0.1);
+      }
+
+      .add-button:hover::before {
+        transform: translate(-50%, -50%) scale(1.2) rotate(90deg);
+      }
+
+      .add-button:active {
+        transform: scale(1.02);
+      }
+
+      .now-playing-title {
+        font-family: "Syne", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: #000;
+        margin-bottom: 8px;
+        text-align: center;
+        letter-spacing: -0.02em;
+        max-width: 320px;
+      }
+
+      .now-playing-artist {
+        font-size: 18px;
+        color: #666;
+        text-align: center;
+        font-weight: 500;
+      }
+
+      .screen-label {
+        background: linear-gradient(90deg, var(--dark) 0%, #2d1b3d 100%);
+        color: white;
+        padding: 14px 24px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .screen-label::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        animation: shimmer 3s infinite;
+      }
+
+      @keyframes shimmer {
+        0% {
+          left: -100%;
+        }
+        100% {
+          left: 100%;
+        }
+      }
+
+      .empty-state {
+        padding: 60px 40px;
+        text-align: center;
+        color: #999;
+        font-size: 15px;
+      }
+
+      @media (max-width: 1400px) {
+        .container {
+          grid-template-columns: 1fr;
+          max-width: 500px;
+        }
+      }
+
+      /* Waveform decoration */
+      .waveform {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 40px;
+        opacity: 0.03;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--blue) 0px,
+          var(--blue) 2px,
+          transparent 2px,
+          transparent 8px
+        );
+      }
+
+      /* Pulse animation for active states */
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.7;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Quve</h1>
+
+    <div class="container">
+      <!-- Screen 1: Track List -->
+      <div class="screen">
+        <div class="screen-label">Track Library</div>
+        <div class="status-bar">
+          <span>9:41 AM</span>
+          <span>📶 🔋 100%</span>
+        </div>
+        <div class="nav-bar">
+          <div class="nav-btn">Sort</div>
+          <div class="nav-title">Cuepoints</div>
+          <div class="nav-btn">Edit</div>
+        </div>
+
+        <div class="track-cell">
+          <div
+            class="artwork"
+            style="
+              background: linear-gradient(135deg, #b8312f 0%, #2c2c2c 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="track-title">Good Kid, M.A.A.D City</div>
+            <div class="track-artist">Kendrick Lamar</div>
+          </div>
+          <div class="cue-count">5 cues</div>
+        </div>
+
+        <div class="track-cell">
+          <div
+            class="artwork"
+            style="
+              background: linear-gradient(
+                135deg,
+                #f5a623 0%,
+                #7ed321 50%,
+                #50e3c2 100%
+              );
+            "
+          ></div>
+          <div class="track-info">
+            <div class="track-title">Blonde</div>
+            <div class="track-artist">Frank Ocean</div>
+          </div>
+          <div class="cue-count">3 cues</div>
+        </div>
+
+        <div class="track-cell">
+          <div
+            class="artwork"
+            style="
+              background: linear-gradient(135deg, #ff8c42 0%, #ff3d00 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="track-title">Channel Orange</div>
+            <div class="track-artist">Frank Ocean</div>
+          </div>
+          <div class="cue-count">7 cues</div>
+        </div>
+
+        <div class="track-cell">
+          <div
+            class="artwork"
+            style="
+              background: linear-gradient(
+                135deg,
+                #1c1c1c 0%,
+                #8b4513 50%,
+                #d4af37 100%
+              );
+            "
+          ></div>
+          <div class="track-info">
+            <div class="track-title">To Pimp a Butterfly</div>
+            <div class="track-artist">Kendrick Lamar</div>
+          </div>
+          <div class="cue-count">8 cues</div>
+        </div>
+
+        <div class="track-cell">
+          <div
+            class="artwork"
+            style="
+              background: linear-gradient(135deg, #dc143c 0%, #000000 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="track-title">DAMN.</div>
+            <div class="track-artist">Kendrick Lamar</div>
+          </div>
+          <div class="cue-count">12 cues</div>
+        </div>
+
+        <div class="track-cell">
+          <div
+            class="artwork"
+            style="
+              background: linear-gradient(135deg, #4a148c 0%, #e1bee7 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="track-title">Purple Rain</div>
+            <div class="track-artist">Prince</div>
+          </div>
+          <div class="cue-count">4 cues</div>
+        </div>
+
+        <div class="waveform"></div>
+      </div>
+
+      <!-- Screen 2: Cue Points Detail -->
+      <div class="screen">
+        <div class="screen-label">Cue Point Timeline</div>
+        <div class="status-bar">
+          <span>9:41 AM</span>
+          <span>📶 🔋 100%</span>
+        </div>
+        <div class="nav-bar">
+          <div class="nav-btn">‹ Back</div>
+          <div class="nav-title" style="font-size: 16px">
+            Good Kid, M.A.A.D City
+          </div>
+          <div class="nav-btn">+ Add</div>
+        </div>
+
+        <div class="cue-cell">
+          <div
+            class="cue-icon"
+            style="
+              background: linear-gradient(135deg, #75a8ba 0%, #92c8d8 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="cue-desc">Intro - City Ambience</div>
+            <div class="cue-time">00:00 - 00:24</div>
+          </div>
+        </div>
+
+        <div class="cue-cell">
+          <div
+            class="cue-icon"
+            style="
+              background: linear-gradient(135deg, #d74254 0%, #f05a6e 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="cue-desc">First Verse</div>
+            <div class="cue-time">00:24 - 01:18</div>
+          </div>
+        </div>
+
+        <div class="cue-cell">
+          <div
+            class="cue-icon"
+            style="
+              background: linear-gradient(135deg, #f5cc05 0%, #ffd93d 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="cue-desc">Hook / Chorus</div>
+            <div class="cue-time">01:18 - 01:45</div>
+          </div>
+        </div>
+
+        <div class="cue-cell">
+          <div
+            class="cue-icon"
+            style="
+              background: linear-gradient(135deg, #735466 0%, #8e6a7e 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="cue-desc">Second Verse</div>
+            <div class="cue-time">01:45 - 02:30</div>
+          </div>
+        </div>
+
+        <div class="cue-cell">
+          <div
+            class="cue-icon"
+            style="
+              background: linear-gradient(135deg, #f5f7d9 0%, #fffef0 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="cue-desc">Bridge - Beat Switch</div>
+            <div class="cue-time">02:30 - 03:15</div>
+          </div>
+        </div>
+
+        <div class="cue-cell">
+          <div
+            class="cue-icon"
+            style="
+              background: linear-gradient(135deg, #d74254 0%, #735466 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="cue-desc">Final Verse</div>
+            <div class="cue-time">03:15 - 04:02</div>
+          </div>
+        </div>
+
+        <div class="cue-cell">
+          <div
+            class="cue-icon"
+            style="
+              background: linear-gradient(135deg, #75a8ba 0%, #735466 100%);
+            "
+          ></div>
+          <div class="track-info">
+            <div class="cue-desc">Outro - Skit</div>
+            <div class="cue-time">04:02 - 05:47</div>
+          </div>
+        </div>
+
+        <div class="waveform"></div>
+      </div>
+
+      <!-- Screen 3: Add Cue -->
+      <div class="screen">
+        <div class="screen-label">Create Cue Point</div>
+        <div class="status-bar">
+          <span>9:41 AM</span>
+          <span>📶 🔋 100%</span>
+        </div>
+        <div class="nav-bar">
+          <div class="nav-btn">‹ Back</div>
+          <div class="nav-title">Add Cue</div>
+          <div class="nav-btn"></div>
+        </div>
+
+        <div class="add-cue-screen">
+          <button class="add-button"></button>
+          <div class="now-playing-title">Good Kid, M.A.A.D City</div>
+          <div class="now-playing-artist">Kendrick Lamar</div>
+          <div
+            style="
+              margin-top: 24px;
+              font-size: 14px;
+              color: #999;
+              font-weight: 500;
+            "
+          >
+            Tap to mark current position
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
